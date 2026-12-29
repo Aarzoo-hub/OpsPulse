@@ -1,6 +1,9 @@
 RE:WIND 2026 — Project Report
-Team / Solo name: ApexMind
+
+Team name: ApexMind
+
 Project / Track: OpsPulse – Data Analytics
+
 Repository URL: https://github.com/Aarzoo-hub/OpsPulse
 
 
