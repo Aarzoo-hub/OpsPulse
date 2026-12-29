@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpsPulse - Intelligent Edge Observability</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>OpsPulse <span>intelligent edge observability</span></h1>
+      <p class="tagline">Turn access logs into operational decisions.</p>
+    </div>
+    <form id="upload" class="upload">
+      <label>Access log <input type="file" name="log" accept=".log,.txt" required></label>
+      <label class="check"><input type="checkbox" name="replace" checked> Replace current data</label>
+      <button type="submit">Ingest logs</button>
+      <button type="button" class="secondary" id="export">Export CSV</button>
+      <button type="button" class="secondary" id="reset">Reset</button>
+    </form>
+  </header>
+  <main>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+    <section class="panel executive">
+      <div class="section-head"><h2>Executive briefing</h2><span class="subtle">Live decision summary · generated from current log data</span></div>
+      <div class="exec-grid">
+        <div><span>Overall assessment</span><strong id="exec-status">Analysing</strong></div>
+        <div><span>Priority incidents</span><strong id="exec-incidents">-</strong></div>
+        <div><span>Most affected endpoint</span><strong id="exec-route">-</strong></div>
+        <div><span>Recommended first action</span><strong id="exec-action">Waiting for data</strong></div>
+      </div>
+      <p id="exec-summary" class="hint">Upload access logs to generate an operational briefing.</p>
+    </section>
+    <section class="health-row">
+      <div class="health-card panel">
+        <div class="eyebrow">SYSTEM HEALTH</div>
+        <div class="health-score"><strong id="health-score">--</strong><span>/100</span></div>
+        <div id="health-status" class="status-pill">Waiting for data</div>
+        <p id="health-reason" class="hint">Upload a log file to calculate system health.</p>
+      </div>
+      <div class="stats" aria-label="Key metrics">
+        <div><span>Total requests</span><strong id="total">-</strong></div>
+        <div><span>Error rate</span><strong id="errors">-</strong></div>
+        <div><span>p95 latency</span><strong id="p95">-</strong></div>
+        <div><span>Detected incidents</span><strong id="incident-count">-</strong></div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="section-head"><h2>Traffic overview · UTC</h2><span class="subtle">Red bars indicate detected traffic anomalies</span></div>
+      <div id="chart" class="chart" role="img" aria-label="Requests per hour bar chart"></div>
+      <div id="chart-labels" class="chart-labels"></div>
+    </section>
+    <section class="panel">
+      <div class="section-head"><h2>Smart incident center</h2><span class="subtle">Rule-based, explainable detection</span></div>
+      <div id="incidents" class="incident-grid"><p class="muted">No data loaded yet.</p></div>
+    </section>
+    <div class="split">
+      <section class="panel">
+        <h2>Route performance insights</h2>
+        <p class="hint">Routes are ranked by errors, then p95 latency. Use this to prioritize investigation.</p>
+        <div class="table-wrap"><table><thead><tr><th>Endpoint</th><th class="num">Requests</th><th class="num">Errors</th><th class="num">Error rate</th><th class="num">p95</th></tr></thead><tbody id="route-insights"></tbody></table></div>
+      </section>
+      <section class="panel">
+        <h2>Top routes by traffic</h2>
+        <table><thead><tr><th>Route</th><th class="num">Requests</th></tr></thead><tbody id="routes"></tbody></table>
+        <h2 class="subheading">Ingestion quality</h2>
+        <p class="hint" id="ingest-info"></p>
+      </section>
+    </div>
+    <footer>OpsPulse · Explainable monitoring from your access logs</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
